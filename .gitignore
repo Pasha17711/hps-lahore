@@ -5,3 +5,6 @@ video-source/
 # Installed dependencies
 node_modules/
 .vercel
+
+# Generated site and reassembled films
+/dist/

@@ -1,0 +1,4 @@
+{
+  "buildCommand": "node film-source/build.mjs",
+  "outputDirectory": "dist"
+}

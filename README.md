@@ -34,3 +34,9 @@ Designed, developed, and deployed the website end-to-end, including UI/UX implem
 **Asad Pasha Chaudhry**  
 Computer Science @ UC San Diego  
 Founder & Full-Stack Engineer @ Uthaan
+
+## Local preview
+
+Run `node film-source/build.mjs` from the repository root and serve `dist/` with a static server. Vercel runs the same build and serves the functions under `api/` separately.
+
+Both full HD films are stored in two binary parts each to fit the upload limit. The build joins each pair and verifies its SHA-256 checksum before publishing. When replacing a cut, update both parts and the matching digest in the build script. The source MP4s should already be optimized for streaming.

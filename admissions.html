@@ -52,7 +52,7 @@
 <a href="index.html#life-story">Student Life</a>
 <a href="index.html#achievements">Achievements</a>
 <a href="index.html#news">Journal</a>
-<a class="portal" href="https://uthaan-one.vercel.app/login">Staff Portal <svg class="ic out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="admissions.html">Admissions</a>
+<a class="portal" href="https://uthaan-one.vercel.app/login">Staff Portal <svg class="ic out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#inquiry">Admission inquiry</a>
 </dialog>
 <main id="main">
 <header class="apply-title">
@@ -61,7 +61,7 @@
     <p>Admissions are open for Cambridge and Matric at HPS, Model Town, Lahore.</p>
   </div>
   <div class="gateway">
-    <img src="images/hero-mobile-clean.webp" alt="The Model Town campus courtyard">
+    <img src="images/hero-mobile-clean.webp" alt="Architectural rendering of the Model Town campus courtyard">
   </div>
 </header>
 <section class="apply" id="inquiry">
@@ -71,19 +71,36 @@
         <div class="row2">
           <div><label for="sname">Student's name</label><input id="sname" pattern=".*\S.*" required></div>
           <div><label for="grade">Applying for grade</label>
-            <select id="grade">
-              <option>Playgroup / Nursery</option>
-              <option>Kindergarten</option>
-              <option>Grade 1-5</option>
-              <option>Grade 6-8</option>
-              <option>Grade 9-10 (Matric)</option>
-              <option>O Level</option>
+            <select id="grade" required>
+              <option value="" selected disabled>Select a grade</option>
+              <optgroup label="Early Years">
+                <option>Playgroup</option>
+                <option>Nursery</option>
+                <option>Kindergarten</option>
+              </optgroup>
+              <optgroup label="Grades 1 to 8">
+                <option>Grade 1</option>
+                <option>Grade 2</option>
+                <option>Grade 3</option>
+                <option>Grade 4</option>
+                <option>Grade 5</option>
+                <option>Grade 6</option>
+                <option>Grade 7</option>
+                <option>Grade 8</option>
+              </optgroup>
+              <optgroup label="Matric">
+                <option>Grade 9 (Matric)</option>
+                <option>Grade 10 (Matric)</option>
+              </optgroup>
+              <optgroup label="Cambridge">
+                <option>O Level</option>
+              </optgroup>
             </select>
           </div>
         </div>
         <div class="row2">
           <div><label for="pname">Parent / guardian name</label><input id="pname" autocomplete="name" pattern=".*\S.*" required></div>
-          <div><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" pattern=".*[0-9].*" required></div>
+          <div><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" pattern="\+?(?:[ .\(\)\-]*[0-9]){7,15}[ .\(\)\-]*" title="Enter a phone number with 7 to 15 digits, including the area code." required></div>
         </div>
         <div><label for="msg">Anything we should know?</label><textarea id="msg" rows="3" placeholder="Optional"></textarea></div>
         <button type="submit" class="btn submit-btn">Continue to WhatsApp <svg class="ic out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
@@ -128,7 +145,7 @@
       </div>
       <div>
         <h3>Explore</h3>
-        <p><a href="index.html#results">Results</a><br><a href="index.html#about">About</a><br><a href="index.html#academics">Academics</a><br><a href="index.html#life-story">Student Life</a><br><a href="index.html#achievements">Achievements</a><br><a href="https://uthaan-one.vercel.app/login">Staff Portal</a><br><a href="admissions.html">Admissions</a></p>
+        <p><a href="index.html#results">Results</a><br><a href="index.html#about">About</a><br><a href="index.html#academics">Academics</a><br><a href="index.html#life-story">Student Life</a><br><a href="index.html#achievements">Achievements</a><br><a href="https://uthaan-one.vercel.app/login">Staff Portal</a><br><a href="#inquiry">Admission inquiry</a></p>
       </div>
       <div>
         <h3>Contact</h3>

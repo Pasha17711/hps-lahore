@@ -41,7 +41,7 @@ function photoControls(viewer, move) {
   });
   let start;
   viewer.addEventListener('touchstart', event => {
-    start = event.touches.length === 1 ? event.touches[0] : null;
+    start = !event.target.closest('video,button,a') && event.touches.length === 1 ? event.touches[0] : null;
   }, {passive:true});
   viewer.addEventListener('touchend', event => {
     if (!start) return;
@@ -78,41 +78,29 @@ if (gallery) {
 
   const cinema = document.querySelector('#cinema');
   const movie = cinema.querySelector('video');
-  document.querySelector('.watch').addEventListener('click', () => {
+  const playbackError = cinema.querySelector('.film-error');
+  const portrait = matchMedia('(orientation: portrait)');
+  const filmLinks = document.querySelectorAll('[data-play-film]');
+
+  function openFilm() {
+    const cut = portrait.matches ? 'phone' : 'wide';
+    const path = movie.dataset[cut];
+    playbackError.hidden = true;
+    playbackError.querySelector('a').href = path;
+    cinema.dataset.cut = cut;
+    movie.poster = 'images/life-' + cut + '.webp';
+    if (movie.getAttribute('src') !== path || movie.error) movie.src = path;
+    else if (movie.readyState) movie.currentTime = 0;
     cinema.showModal();
-    movie.play().catch(() => {}); // Native controls remain available.
-  });
+    // Keep the play call inside the tap gesture so mobile browsers allow sound.
+    movie.play().catch(() => {}); // Native controls remain available if playback is blocked.
+  }
+  filmLinks.forEach(button => button.addEventListener('click', openFilm));
+  movie.addEventListener('error', () => { playbackError.hidden = false; });
   cinema.addEventListener('click', e => {
     if (e.target === cinema || e.target.closest('button')) cinema.close();
   });
   cinema.addEventListener('close', () => movie.pause());
-
-  const scenes = document.querySelector('#life-story');
-  const play = scenes.querySelector('#playScenes');
-  const clips = [...scenes.querySelectorAll('video')];
-
-  function pauseClips() {
-    clips.forEach(v => v.pause());
-    play.textContent = 'Play campus videos';
-    play.setAttribute('aria-pressed','false');
-  }
-  play.addEventListener('click', async () => {
-    if (play.getAttribute('aria-pressed') === 'true') return pauseClips();
-    play.textContent = 'Pause campus videos';
-    play.setAttribute('aria-pressed','true');
-    try {
-      await Promise.all(clips.filter(v => v.offsetWidth).map(v => {
-        if (!v.src) v.src = v.dataset.src;
-        return v.play();
-      }));
-    } catch (error) {
-      if (error.name === 'AbortError') return;
-      pauseClips();
-      play.textContent = 'Video unavailable. Try again';
-    }
-  });
-  matchMedia('(max-width:760px)').addEventListener('change', pauseClips);
-  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) pauseClips(); }).observe(scenes);
 
   // One opening per visit. Deep links go straight to the requested section.
   const curtains = document.querySelector('.curtains');
@@ -167,24 +155,33 @@ if (gallery) {
   sport.addEventListener('play',update);
   sport.addEventListener('pause',update);
   function playSport() {
-    if (!sport.src) sport.src='videos/hps-life-right.mp4';
+    if (!sport.src) sport.src = sport.dataset.src;
     sport.play().catch(update);
   }
   let manualPause = false;
-  control.addEventListener('click',()=>{
+  let visible = false;
+  function syncReel() {
+    if (!visible || document.hidden || document.querySelector('dialog[open]')) sport.pause();
+    else if (!manualPause && !reduced.matches && !navigator.connection?.saveData) playSport();
+  }
+  control.addEventListener('click', () => {
     manualPause = !sport.paused;
     if (manualPause) sport.pause();
     else playSport();
   });
-  new IntersectionObserver(([entry])=>{
-    if (entry.intersectionRatio < .45) sport.pause();
-    else if (!manualPause && !reduced.matches && !navigator.connection?.saveData) playSport();
-  },{threshold:.45}).observe(sport);
-  reduced.addEventListener('change',()=>{ if(reduced.matches) sport.pause(); });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .35;
+    syncReel();
+  }, {threshold:.35}).observe(sport);
+  document.addEventListener('visibilitychange', syncReel);
+  const sheetObserver = new MutationObserver(syncReel);
+  document.querySelectorAll('dialog').forEach(dialog =>
+    sheetObserver.observe(dialog, {attributes:true, attributeFilter:['open']}));
+  reduced.addEventListener('change', () => reduced.matches ? sport.pause() : syncReel());
   if (location.protocol.startsWith('http')) loadJournal().catch(()=>{}); // Keep the editorial links offline.
 }
 
-// The dated posts, three campus clips and six prints share one local viewer.
+// The journal, campus clips and school-year photographs share one viewer.
 function setupAlbum() {
   const album = document.querySelector('#album');
   const photo = album.querySelector('img');
@@ -198,6 +195,10 @@ function setupAlbum() {
     current = (index + items.length) % items.length;
     const item = items[current];
     film.pause();
+    if (film.hasAttribute('src')) {
+      film.removeAttribute('src');
+      film.load();
+    }
     film.hidden = !item.video;
     photo.hidden = Boolean(item.video);
     if (item.video) {
@@ -234,7 +235,7 @@ function setupAlbum() {
     const image = link.querySelector('img');
     bindItem(link, items.length);
     items.push({
-      image: image.src, alt: image.alt, url: link.href,
+      image: image.dataset.full || image.src, video: image.dataset.clip, alt: image.alt, url: link.href,
       title: link.querySelector('span').textContent,
       description: link.querySelector('time').textContent
     });
@@ -243,17 +244,24 @@ function setupAlbum() {
     const index = items.findIndex(item => item.image === result.href);
     if (index !== -1) bindItem(result, index);
   }
-  for (const clip of document.querySelectorAll('.life-story-panel video')) {
-    items.push({
-      image: clip.poster, video: clip.dataset.src,
-      title: clip.nextElementSibling.textContent
-    });
+  const sportsDay = [
+    ['march', 'The opening march', 'Pupils carry the flag across the courtyard'],
+    ['microphone', 'At the microphone', 'A pupil addresses the crowd'],
+    ['balloons', 'Before the races', 'The student president holds a bunch of silver balloons'],
+    ['spoon-race', 'The balancing act', 'Three pupils race with a ball on a spoon'],
+    ['hoop', 'Through the hoop', 'A young runner makes her way through a blue hoop'],
+    ['runner', 'Off the mark', 'A runner heads down the track beneath the bunting'],
+    ['podium', 'On the podium', 'A pupil receives his medal'],
+    ['prize', 'A moment to remember', 'A medal winner smiles for the camera']
+  ];
+  for (const [name, title, alt] of sportsDay) {
+    items.push({ image: 'images/' + name + '-full.webp', alt, title, description: 'Sports Day' });
   }
   for (const print of document.querySelectorAll('.m-item')) {
     const image = print.querySelector('img');
     bindItem(print, items.length);
     items.push({
-      image: image.src, alt: image.alt,
+      image: image.dataset.full || image.src, alt: image.alt,
       title: print.querySelector('.t').textContent,
       description: print.querySelector('.d').textContent
     });
@@ -278,7 +286,11 @@ function setupAlbum() {
   album.addEventListener('click', event => {
     if (event.target === album) album.close();
   });
-  album.addEventListener('close', () => film.pause());
+  album.addEventListener('close', () => {
+    film.pause();
+    film.removeAttribute('src');
+    film.load();
+  });
   photoControls(album, turnPage);
 }
 

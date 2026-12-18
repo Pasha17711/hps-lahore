@@ -89,28 +89,28 @@
     <p>Cambridge and Matric education in Model&nbsp;Town, Lahore, since 1999.</p>
     <div class="actions">
       <a class="btn" href="#results">View results <svg class="ic down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
-      <button type="button" class="watch" aria-haspopup="dialog"><span><svg class="ic play" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.5 19 12 7.5 19.5Z"/></svg></span>Watch film</button>
+      <button type="button" class="watch" data-play-film aria-controls="cinema" aria-haspopup="dialog"><span><svg class="ic play" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.5 19 12 7.5 19.5Z"/></svg></span>Watch film</button>
     </div>
   </div>
   <div class="gallery" role="region" aria-label="Campus gallery" aria-roledescription="carousel" tabindex="0">
     <div class="gateway">
       <div class="gallery-scene">
-        <img class="current" src="images/hero-mobile-clean.webp" alt="Architectural rendering of the HPS courtyard in Model Town" data-title="Model Town Campus" fetchpriority="high">
+        <img class="current" src="images/hero-mobile-clean.webp" alt="Architectural rendering of the HPS courtyard in Model Town" data-title="Courtyard illustration" fetchpriority="high">
         <img src="images/hero-auditorium.jpg" width="1000" height="563" alt="Stage in the HPS auditorium" data-title="HPS Auditorium" aria-hidden="true">
-        <img src="images/campus-food-art-gala.jpg" width="700" height="474" alt="HPS annual Food and Art Gala" data-title="Food &amp; Art Gala" aria-hidden="true">
-        <img src="images/campus-murree-trip.jpg" width="900" height="596" alt="HPS senior school trip to Murree" data-title="Senior School Trip" aria-hidden="true">
+        <img src="images/runner.webp" width="1120" height="1493" alt="A pupil running between the lanes on Sports Day" data-title="Sports Day" aria-hidden="true" fetchpriority="low">
+        <img src="images/prize.webp" width="1200" height="800" alt="A young medal winner on the podium" data-title="Medal ceremony" aria-hidden="true" fetchpriority="low">
       </div>
       <div class="curtains" hidden aria-hidden="true"></div>
       <div class="gallery-tools">
         <div class="counter" aria-live="polite" aria-atomic="true">
           <span class="sr"><span id="slideNo">01</span> of 04</span>
-          <span id="slideTitle">Model Town Campus</span>
+          <span id="slideTitle">Courtyard illustration</span>
         </div>
         <div class="photo-index" aria-label="Select campus photo">
-          <button type="button" aria-pressed="true" aria-label="Show courtyard"></button>
+          <button type="button" aria-pressed="true" aria-label="Show courtyard illustration"></button>
           <button type="button" aria-pressed="false" aria-label="Show auditorium"></button>
-          <button type="button" aria-pressed="false" aria-label="Show Food and Art Gala"></button>
-          <button type="button" aria-pressed="false" aria-label="Show Murree trip"></button>
+          <button type="button" aria-pressed="false" aria-label="Show Sports Day"></button>
+          <button type="button" aria-pressed="false" aria-label="Show medal ceremony"></button>
         </div>
         <button type="button" aria-label="Previous photo"><svg class="ic left" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
         <button type="button" aria-label="Next photo"><svg class="ic right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
@@ -133,9 +133,12 @@
     </div>
   </div>
 </header>
+<noscript><p class="fallback"><a href="videos/life-at-hps-wide.mp4">Watch Life at HPS in widescreen</a> · <a href="videos/life-at-hps-phone.mp4">Watch the vertical film</a></p></noscript>
 <dialog id="cinema" aria-label="Life at HPS film">
   <button type="button" aria-label="Close film" autofocus><svg class="ic close" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
-  <video playsinline controls muted preload="none" poster="images/hps-life-mobile-poster.webp" src="videos/hps-life-mobile.mp4"></video>
+  <video playsinline controls preload="none" aria-label="Life at HPS" aria-describedby="filmSummary" data-wide="videos/life-at-hps-wide.mp4" data-phone="videos/life-at-hps-phone.mp4"></video>
+  <p class="sr" id="filmSummary">Instrumental music plays as a courtyard illustration gives way to a walk through the HPS campus. On Sports Day, pupils release balloons, run races, cheer and receive medals.</p>
+  <p class="film-error" role="alert" hidden>Playback stopped. <a>Open the film directly</a></p>
 </dialog>
 <section class="results" id="results" aria-labelledby="results-title">
   <div class="wrap">
@@ -188,28 +191,28 @@
     </div>
     <div class="journal-spread">
       <div class="story-reel">
-        <video muted playsinline loop preload="none" poster="images/hps-life-right-poster.webp" aria-label="HPS students playing sport"></video>
+        <video muted playsinline loop preload="none" poster="images/sports-day.webp" data-src="videos/sports-day.mp4" aria-label="Pupils competing and cheering at HPS Sports Day"></video>
         <button type="button" id="sportsPlay" aria-label="Play sports clip"><svg class="ic play" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.5 19 12 7.5 19.5Z"/></svg><svg class="ic pause" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
         <span>Sport at HPS</span>
       </div>
       <div id="schoolFeed" class="post-grid">
         <a href="https://www.instagram.com/hps.lahore/p/DhFOxXYgM-c/" target="_blank" rel="noopener noreferrer">
-          <img src="images/hps-ig-sports-day.jpg" alt="HPS Sports Day banner above the awards table" loading="lazy" decoding="async">
+          <img src="images/hurdles.webp" data-full="images/hurdles-full.webp" alt="Children racing towards the hurdles on Sports Day" loading="lazy" decoding="async">
           <time datetime="2026-12-17">17 Dec 2026</time>
           <span>Sports Day</span>
         </a>
         <a href="https://www.instagram.com/hps.lahore/p/DhFPBmRAMgt/" target="_blank" rel="noopener noreferrer">
-          <img src="images/hps-ig-welcome.jpg" alt="Two pupils holding a bouquet" loading="lazy" decoding="async">
+          <img src="images/welcome.webp" data-full="images/welcome-full.webp" alt="Two pupils holding a bouquet" loading="lazy" decoding="async">
           <time datetime="2026-12-17">17 Dec 2026</time>
           <span>Opening welcome</span>
         </a>
         <a href="https://www.instagram.com/hps.lahore/p/DhFPgoLgJi8/" target="_blank" rel="noopener noreferrer">
-          <img src="images/hps-ig-cheer.jpg" alt="Students cheering with red and black pom-poms" loading="lazy" decoding="async">
+          <img src="images/cheer-thumb.webp" data-full="images/cheer-full.webp" alt="Students cheering with orange and black pom-poms" loading="lazy" decoding="async">
           <time datetime="2026-12-17">17 Dec 2026</time>
           <span>Cheering squad</span>
         </a>
         <a href="https://www.instagram.com/hps.lahore/p/DhFQT2RAKkH/" target="_blank" rel="noopener noreferrer">
-          <img src="images/hps-ig-medals.jpg" alt="Students with medals and certificates on the podium" loading="lazy" decoding="async">
+          <img src="images/medals.webp" data-full="images/medals-full.webp" alt="Students with medals and certificates on the podium" loading="lazy" decoding="async">
           <time datetime="2026-12-17">17 Dec 2026</time>
           <span>Medal ceremony</span>
         </a>
@@ -229,7 +232,7 @@
     <details class="archive"><summary>More school stories</summary>
       <div class="post-grid">
         <a href="https://www.instagram.com/hps.lahore/reel/Dd1OS-UBYte/" target="_blank" rel="noopener noreferrer">
-          <img src="images/hps-ig-gate.jpg" alt="The entrance to HPS" loading="lazy" decoding="async">
+          <img src="images/campus-gate.webp" data-clip="videos/campus-gate.mp4" alt="The entrance to HPS" loading="lazy" decoding="async">
           <time datetime="2026-09-28">28 Sep 2026</time>
           <span>At the school gate</span>
         </a>
@@ -244,7 +247,7 @@
           <span>Qaseeda Burda Shareef</span>
         </a>
         <a href="https://www.instagram.com/hps.lahore/reel/DVwOPgujZdI/" target="_blank" rel="noopener noreferrer">
-          <img src="images/hps-ig-batch-26.jpg" alt="HPS batch 26 sweatshirt" loading="lazy" decoding="async">
+          <img src="images/class-of-26.webp" data-clip="videos/class-of-26.mp4" alt="HPS batch 26 sweatshirt" loading="lazy" decoding="async">
           <time datetime="2026-03-11">11 Mar 2026</time>
           <span>Class of 2026</span>
         </a>
@@ -309,32 +312,24 @@
 <section class="life-story" id="life-story" aria-labelledby="life-story-title">
   <div class="life-story-inner">
     <div class="life-story-head">
-      <div>
-        <h2 id="life-story-title">Life at <em>HPS</em></h2>
-      </div>
-      <p class="life-story-copy"><button type="button" id="playScenes" aria-pressed="false">Play campus videos</button></p>
+      <h2 id="life-story-title">Life at <em>HPS</em></h2>
+      <p>From the school gate to the finish line on Sports Day.</p>
     </div>
-
-    <div class="life-story-triptych">
-      <figure class="life-story-panel">
-        <video aria-hidden="true" class="life-story-video" muted loop playsinline preload="metadata" data-src="videos/hps-life-left.mp4" poster="images/hps-life-left-poster.webp" tabindex="-1"></video>
-        <figcaption class="life-story-caption">Learning &amp; Well-being</figcaption>
-      </figure>
-      <figure class="life-story-panel">
-        <video aria-hidden="true" class="life-story-video" muted loop playsinline preload="metadata" data-src="videos/hps-life-center.mp4" poster="images/hps-life-center-poster.webp" tabindex="-1"></video>
-        <figcaption class="life-story-caption">Community &amp; Exploration</figcaption>
-      </figure>
-      <figure class="life-story-panel">
-        <video aria-hidden="true" class="life-story-video" muted loop playsinline preload="metadata" data-src="videos/hps-life-right.mp4" poster="images/hps-life-right-poster.webp" tabindex="-1"></video>
-        <figcaption class="life-story-caption">Sport &amp; Achievement</figcaption>
-      </figure>
-    </div>
-
-    <div class="life-story-mobile">
-      <figure class="life-story-mobile-frame">
-        <video aria-hidden="true" class="life-story-video" muted loop playsinline preload="metadata" data-src="videos/hps-life-mobile.mp4" poster="images/hps-life-mobile-poster.webp" tabindex="-1"></video>
-      </figure>
-    </div>
+    <button type="button" class="life-story-triptych" data-play-film aria-controls="cinema" aria-haspopup="dialog" aria-label="Watch Life at HPS, 48 seconds">
+      <span class="life-story-panel">
+        <img src="images/balloons.webp" loading="lazy" alt="" width="1000" height="1333">
+      </span>
+      <span class="life-story-panel">
+        <img src="images/cheer.webp" loading="lazy" alt="" width="1160" height="773">
+        <span class="film-label">
+          <svg class="ic play" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.5 19 12 7.5 19.5Z"/></svg>
+          Watch film <span>0:48</span>
+        </span>
+      </span>
+      <span class="life-story-panel">
+        <img src="images/podium.webp" loading="lazy" alt="" width="1250" height="833">
+      </span>
+    </button>
   </div>
 </section>
 
@@ -351,9 +346,9 @@
         <span class="d">HPS’s first-ever senior school trip to the mountains</span>
       </button>
       <button type="button" class="m-item" aria-haspopup="dialog">
-        <span class="print"><img src="images/intro-aitchison-delegation.jpg" alt="HPS delegation at ACLLCF, Aitchison College" width="1000" height="513" loading="lazy" decoding="async"></span>
-        <span class="t">ACLLCF, Aitchison College</span>
-        <span class="d">Two Runner-Up trophies, one Honorary Mention</span>
+        <span class="print"><img src="images/council.webp" data-full="images/council-full.webp" alt="HPS student leaders wearing their sashes beneath the Sports Day bunting" width="1120" height="747" loading="lazy" decoding="async"></span>
+        <span class="t">Student leaders</span>
+        <span class="d">The student council gathers for Sports Day</span>
       </button>
       <button type="button" class="m-item" aria-haspopup="dialog">
         <span class="print"><img src="images/campus-food-art-gala.jpg" alt="HPS Annual Food and Art Gala" width="700" height="474" loading="lazy" decoding="async"></span>
@@ -382,8 +377,8 @@
 <dialog id="album" aria-label="HPS media gallery">
   <button type="button" class="dismiss" aria-label="Close gallery" autofocus><svg class="ic close" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
   <figure>
-    <img src="images/campus-murree-trip.jpg" alt="HPS senior students on the Murree trip" loading="lazy">
-    <video controls playsinline muted hidden preload="none"></video>
+    <img src="images/hurdles.webp" alt="Pupils on the track at Sports Day" loading="lazy">
+    <video controls playsinline hidden preload="none"></video>
     <figcaption aria-live="polite" aria-atomic="true">
       <span class="album-count"></span>
       <span class="t"></span>
