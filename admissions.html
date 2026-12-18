@@ -21,135 +21,55 @@
 <meta name="twitter:title" content="Admissions 2026–27 | HPS Model Town Lahore">
 <meta name="twitter:description" content="Admissions are open at HPS, Model Town, Lahore for the 2026–27 session, across the Cambridge and Matric curricula.">
 <meta name="twitter:image" content="https://hpslahore.com/images/hero-auditorium.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="images/logo.jpg">
+<link rel="preload" as="font" href="fonts/source-serif-4-latin-standard-normal.woff2" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#071e32">
+<link rel="preload" as="font" href="fonts/source-serif-4-latin-standard-italic.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="school.css">
+<link rel="stylesheet" href="journal.css">
+<script src="school.js" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
-<style>
-  :root{
-    --navy:#0d1c33; --navy-2:#16294a; --line-navy:#28405f;
-    --gold:#a5813f; --gold-soft:#c7a468;
-    --ivory:#f7f3ea; --paper:#fbf9f4; --ink:#252420; --ink-soft:#5a574c; --line:#e4ddce;
-    --radius:3px; --wrap:1280px;
-  }
-  *{box-sizing:border-box;}
-  body{margin:0; background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
-  h1,h2,h3{font-family:'Fraunces',serif; font-weight:500; letter-spacing:-.01em;}
-  a{color:inherit;}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--gold-soft); outline-offset:4px;}
-  .wrap{max-width:var(--wrap); margin:0 auto; padding:0 40px;}
-  @media (max-width:700px){ .wrap{padding:0 22px;} }
-  .label{font-size:.72rem; text-transform:uppercase; letter-spacing:.14em; font-weight:600; color:var(--gold);}
-
-  nav{background:var(--navy); display:flex; align-items:center; justify-content:space-between; padding:18px 40px;}
-  @media (max-width:700px){ nav{padding:14px 22px;} }
-  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff;}
-  .brand img{width:30px; height:30px; border-radius:50%; object-fit:cover;}
-  .brand span{font-family:'Fraunces',serif; font-weight:600; font-size:1.02rem;}
-  .navlinks{display:flex; gap:30px; list-style:none; margin:0; padding:0;}
-  .navlinks a{color:rgba(255,255,255,.82); text-decoration:none; font-size:.85rem; font-weight:500;}
-  .navlinks a:hover{color:#fff;}
-  @media (max-width:760px){ .navlinks{display:none;} }
-
-  .hero{background:linear-gradient(180deg,var(--navy),var(--navy-2)); color:#fff; padding:100px 0 76px; text-align:center;}
-  .hero h1{font-size:clamp(2.2rem,5vw,3.2rem); margin:16px 0 18px; font-weight:500;}
-  .hero p{max-width:56ch; margin:0 auto; color:rgba(255,255,255,.78); font-size:1.02rem; line-height:1.65;}
-
-  section{padding:90px 0;}
-  @media (max-width:700px){ section{padding:60px 0;} }
-  .head{max-width:640px; margin-bottom:48px;}
-  .head h2{font-size:clamp(1.7rem,3vw,2.3rem); margin:12px 0 0; font-weight:500;}
-
-  .why{background:var(--ivory);}
-  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
-  @media (max-width:760px){ .why-grid{grid-template-columns:1fr;} }
-  .why-item{background:var(--paper); padding:30px 26px;}
-  .why-item .check{color:var(--gold); font-weight:700; margin-right:6px;}
-  .why-item h3{font-size:1rem; margin:0 0 8px; font-weight:600;}
-  .why-item p{margin:0; font-size:.88rem; color:var(--ink-soft); line-height:1.5;}
-
-  .apply{background:var(--paper);}
-  .apply-grid{display:grid; grid-template-columns:1fr 1.1fr; gap:60px;}
-  @media (max-width:900px){ .apply-grid{grid-template-columns:1fr;} }
-  .info-card{background:var(--navy); color:#fff; padding:38px 32px; border-radius:var(--radius);}
-  .info-card h3{font-size:1.25rem; margin:0 0 18px; font-weight:600;}
-  .info-row{display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--line-navy); font-size:.92rem;}
-  .info-row b{color:var(--gold-soft); min-width:80px; display:inline-block;}
-  .info-card a{color:#fff; text-decoration:underline;}
-
-  form{display:flex; flex-direction:column; gap:16px;}
-  label{font-size:.82rem; font-weight:600; margin-bottom:6px; display:block;}
-  input, select, textarea{
-    width:100%; padding:12px 14px; border:1px solid var(--line); background:#fff;
-    font-family:'Inter',sans-serif; font-size:.95rem; border-radius:var(--radius);
-  }
-  input:focus, select:focus, textarea:focus{outline:2px solid var(--gold); outline-offset:1px;}
-  .row2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
-  @media (max-width:520px){ .row2{grid-template-columns:1fr;} }
-  .submit-btn{background:var(--gold); color:#fff; padding:14px 26px; border:none; font-weight:600; font-size:.95rem; border-radius:var(--radius); cursor:pointer; margin-top:6px;}
-  .submit-btn:hover{background:var(--gold-soft);}
-  .form-note{font-size:.8rem; color:var(--ink-soft); margin-top:-4px;}
-
-  footer{background:#081324; color:#8f9ab0; padding:44px 0 26px; text-align:center; font-size:.85rem;}
-  footer a{color:#8f9ab0;}
-</style>
 </head>
-<body>
-
-<nav>
-  <a class="brand" href="index.html">
-    <img src="images/logo.jpg" alt="HPS" width="240" height="240" decoding="async">
-    <span>HPS</span>
-  </a>
-  <ul class="navlinks">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#achievements">Achievements</a></li>
-    <li><a href="admissions.html">Admissions</a></li>
-    <li><a href="https://uthaan-one.vercel.app/login">Staff Portal</a></li>
-  </ul>
+<body id="top" class="admissions">
+<a class="skip" href="#main">Skip to content</a>
+<nav id="siteNav" aria-label="Main">
+  <a class="brand" href="index.html#top" aria-label="HPS Model Town Lahore home">HPS<span>Lahore</span></a>
+  <div class="links"><a href="index.html#results">Results</a>
+<a href="index.html#about">About</a>
+<a href="index.html#academics">Academics</a>
+<a href="index.html#life-story">Student Life</a>
+<a href="index.html#achievements">Achievements</a>
+<a href="index.html#news">Journal</a>
+</div>
+  <div class="actions"><a class="portal" href="https://uthaan-one.vercel.app/login">Staff Portal <svg class="ic out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="btn" href="#inquiry">Enquire now <svg class="ic down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+  <button type="button" id="menuBtn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false"><svg class="ic menu" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg></button></div>
 </nav>
-
-<header class="hero">
-  <span class="label">Admissions 2026-27</span>
-  <h1>Give your child the future they deserve</h1>
-  <p>Join HPS, a Cambridge and Matric education in Model Town, Lahore.</p>
-</header>
-
-<section class="why">
-  <div class="wrap">
-    <div class="head">
-      <span class="label">Why Choose HPS</span>
-      <h2>What families get with HPS</h2>
-    </div>
-    <div class="why-grid">
-      <div class="why-item"><h3><span class="check">&#10003;</span>Dual Curriculum</h3><p>Cambridge and Matric systems taught on one campus.</p></div>
-      <div class="why-item"><h3><span class="check">&#10003;</span>Science &amp; Computer Labs</h3><p>Dedicated lab space for hands-on learning.</p></div>
-      <div class="why-item"><h3><span class="check">&#10003;</span>Library &amp; Auditorium</h3><p>A newly completed Auditorium hosts assemblies and events.</p></div>
-      <div class="why-item"><h3><span class="check">&#10003;</span>Experienced Faculty</h3><p>Teachers who've guided classes since 1999.</p></div>
-      <div class="why-item"><h3><span class="check">&#10003;</span>Established Legacy</h3><p>Serving Model Town families for over two decades.</p></div>
-      <div class="why-item"><h3><span class="check">&#10003;</span>Active Student Life</h3><p>Five student-run societies and a full events calendar.</p></div>
-    </div>
+<dialog id="mobileMenu" aria-label="Site menu">
+  <button type="button" id="closeBtn" aria-label="Close menu" autofocus><svg class="ic close" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <a href="index.html#results">Results</a>
+<a href="index.html#about">About</a>
+<a href="index.html#academics">Academics</a>
+<a href="index.html#life-story">Student Life</a>
+<a href="index.html#achievements">Achievements</a>
+<a href="index.html#news">Journal</a>
+<a class="portal" href="https://uthaan-one.vercel.app/login">Staff Portal <svg class="ic out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="admissions.html">Admissions</a>
+</dialog>
+<main id="main">
+<header class="apply-title">
+  <div>
+    <h1>Admissions <em>2026–27</em></h1>
+    <p>Admissions are open for Cambridge and Matric at HPS, Model Town, Lahore.</p>
   </div>
-</section>
-
-<section class="apply">
+  <div class="gateway">
+    <img src="images/hero-mobile-clean.webp" alt="The Model Town campus courtyard">
+  </div>
+</header>
+<section class="apply" id="inquiry">
   <div class="wrap">
-    <div class="head">
-      <span class="label">Start Your Application</span>
-      <h2>Tell us about your child</h2>
-    </div>
     <div class="apply-grid">
-      <div class="info-card">
-        <h3>Reach us directly</h3>
-        <div class="info-row"><b>Location</b><span>4-J Model Town, Lahore</span></div>
-        <div class="info-row"><b>Call</b><span><a href="tel:03078887799">0307-888-7799</a><br><a href="tel:03084002244">0308-400-2244</a></span></div>
-        <div class="info-row"><b>Landline</b><span><a href="tel:04235887799">042-3588-7799</a></span></div>
-        <div class="info-row" style="border-bottom:none;"><b>Instagram</b><span><a href="https://www.instagram.com/hps.lahore/" target="_blank" rel="noopener noreferrer">@hps.lahore</a></span></div>
-      </div>
-
-      <form id="admissionForm">
+      <form id="admissionForm"><h2>Admission inquiry</h2>
         <div class="row2">
-          <div><label for="sname">Student's name</label><input id="sname" required></div>
+          <div><label for="sname">Student's name</label><input id="sname" pattern=".*\S.*" required></div>
           <div><label for="grade">Applying for grade</label>
             <select id="grade">
               <option>Playgroup / Nursery</option>
@@ -162,36 +82,69 @@
           </div>
         </div>
         <div class="row2">
-          <div><label for="pname">Parent / guardian name</label><input id="pname" required></div>
-          <div><label for="phone">Phone number</label><input id="phone" type="tel" required></div>
+          <div><label for="pname">Parent / guardian name</label><input id="pname" autocomplete="name" pattern=".*\S.*" required></div>
+          <div><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" pattern=".*[0-9].*" required></div>
         </div>
         <div><label for="msg">Anything we should know?</label><textarea id="msg" rows="3" placeholder="Optional"></textarea></div>
-        <button type="submit" class="submit-btn">Send Inquiry on WhatsApp</button>
-        <p class="form-note">This opens WhatsApp with your details filled in, and HPS will reply directly.</p>
+        <button type="submit" class="btn submit-btn">Continue to WhatsApp <svg class="ic out" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+        <p class="form-note">You can review your message in WhatsApp before you send it.</p>
       </form>
+      <div class="info-card">
+        <h2>Talk to the school</h2>
+        <div class="info-row"><b>Location</b><span><a href="https://www.google.com/maps/search/?api=1&amp;query=HPS%2C+4-J+Model+Town%2C+Lahore">4-J Model Town, Lahore</a></span></div>
+        <div class="info-row"><b>Call</b><span><a href="tel:03078887799">0307-888-7799</a><br><a href="tel:03084002244">0308-400-2244</a></span></div>
+        <div class="info-row"><b>Landline</b><span><a href="tel:04235887799">042-3588-7799</a></span></div>
+        <div class="info-row"><b>Instagram</b><span><a href="https://www.instagram.com/hps.lahore/" target="_blank" rel="noopener noreferrer">@hps.lahore</a></span></div>
+      </div>
+
     </div>
   </div>
 </section>
 
-<footer>
-  <p>HPS, 4-J Model Town, Lahore</p>
-  <p><a href="index.html">Back to homepage</a> · <a href="https://uthaan-one.vercel.app/login">Staff Portal</a></p>
-</footer>
+<section class="why">
+  <div class="wrap">
+    <div class="head">
 
-<script>
-document.getElementById('admissionForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  const sname = document.getElementById('sname').value;
-  const grade = document.getElementById('grade').value;
-  const pname = document.getElementById('pname').value;
-  const phone = document.getElementById('phone').value;
-  const msg = document.getElementById('msg').value;
-  const text = `Admission Inquiry, HPS\nStudent: ${sname}\nGrade: ${grade}\nParent/Guardian: ${pname}\nPhone: ${phone}\nMessage: ${msg || 'N/A'}`;
-  const waNumber = "923078887799";
-  const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
-  window.open(url, '_blank');
-});
-</script>
+      <h2>What to expect <em>at HPS</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item"><h3>Dual Curriculum</h3><p>Cambridge and Matric systems taught on one campus.</p></div>
+      <div class="why-item"><h3>Science &amp; Computer Labs</h3><p>Dedicated lab space for hands-on learning.</p></div>
+      <div class="why-item"><h3>Library &amp; Auditorium</h3><p>A newly completed Auditorium hosts assemblies and events.</p></div>
+      <div class="why-item"><h3>Experienced Faculty</h3><p>Teachers who've guided classes since 1999.</p></div>
+      <div class="why-item"><h3>Established Legacy</h3><p>Serving Model Town families for over two decades.</p></div>
+      <div class="why-item"><h3>Active Student Life</h3><p>Student-run societies and a full events calendar.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">HPS<span>Lahore</span></div>
+        <p><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=HPS%2C+4-J+Model+Town%2C+Lahore" target="_blank" rel="noopener noreferrer" aria-label="Open HPS location in Google Maps">4-J, Model Town<br>Lahore, Pakistan</a></p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <p><a href="index.html#results">Results</a><br><a href="index.html#about">About</a><br><a href="index.html#academics">Academics</a><br><a href="index.html#life-story">Student Life</a><br><a href="index.html#achievements">Achievements</a><br><a href="https://uthaan-one.vercel.app/login">Staff Portal</a><br><a href="admissions.html">Admissions</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><a href="tel:04235887799">042-3588-7799</a><br><a href="tel:03078887799">0307-888-7799</a><br><a href="tel:03084002244">0308-400-2244</a></p>
+      </div>
+      <div>
+        <h3>Follow</h3>
+        <p><a href="https://www.instagram.com/hps.lahore/" target="_blank" rel="noopener noreferrer">@hps.lahore</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 HPS, Model Town, Lahore</span>
+      <a href="#top">Back to top <svg class="ic up" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>
